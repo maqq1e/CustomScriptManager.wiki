@@ -16,7 +16,7 @@ In your script hierarchy you must have:
 
 ## Entry point
 
-There is no requirement for creating all your code inside `main` function. You can freely delegate your script logic by separate functions. Buy always your entry point must be `main` function.
+There is no requirement for creating all your code inside `main` function. You can freely delegate your script logic by separate functions. But always your entry point must be `main` function.
 
 ## Variable name
 
