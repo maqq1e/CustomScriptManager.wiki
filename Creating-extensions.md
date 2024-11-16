@@ -26,13 +26,21 @@ For make addon access to your extension you should make sure you make correct fo
             
             --> your code <--
 
-        
+    register():
+        bpy.types.Scene.TEST_StringProperty = bpy.props.StringProperty()
+
+    unregister():
+        del bpy.types.Scene.TEST_StringProperty
 
 In your extensions hierarchy you must have:
-- only panel and operator classes
 - highly recommended use **Script Manager** category for panel class
 
 # Limitations
+
+## Classes and methods
+
+Addon support automatically register all Panels and Operator classes. But there is no auto load for any other type of classes. Same thing and for properties registration
+But you can use `register()` and `unregister()` global functions to registrate any properties and classes you want. Just do not forget make sure you delete and unregistrate all properties and classes (you can ignore Panels and Operators classes because they are automatically load and unload from blender).
 
 ## Entry point
 
