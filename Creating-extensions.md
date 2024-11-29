@@ -41,6 +41,13 @@ In your extensions hierarchy you must have:
 
 # Limitations
 
+## Local scope
+
+`unregister` method can't be use for call global functions/methods/variables, because there is local scope for this method inside addon.
+
+    def unregister():
+        do_something() # You can't do this :(
+
 ## Classes and methods
 
 Addon support automatically register all Panels and Operator classes. But there is no auto load for any other type of classes. Same thing and for properties registration
