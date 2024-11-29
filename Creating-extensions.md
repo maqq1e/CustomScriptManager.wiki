@@ -1,6 +1,9 @@
 # Format of extension
 
 For make addon access to your extension you should make sure you make correct format of your extensions.
+    
+    def do_something():
+        --> your code <--
 
     class UsageOperator(bpy.types.Operator):
         bl_idname = "wm.usage_operator"
@@ -8,7 +11,7 @@ For make addon access to your extension you should make sure you make correct fo
     
         def execute(self, context):
             
-            --> your code <--
+            do_something()
 
             return {'FINISHED'}
 
@@ -34,6 +37,7 @@ For make addon access to your extension you should make sure you make correct fo
 
 In your extensions hierarchy you must have:
 - highly recommended use **Script Manager** category for panel class
+- make sure use in unregister function only one-line instructions. There is stil no support for global variables and methods.
 
 # Limitations
 
